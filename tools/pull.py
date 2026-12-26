@@ -118,7 +118,9 @@ def enrich(rows, minplays):
             except Exception as e:
                 print("    ! %s — %s (%s)" % (r["artist"], r["release"], e), flush=True)
                 info = {}
-            json.dump(info, open(path, "w"))
+            else:
+                # a failed call isn't cached, so it's retried next time
+                json.dump(info, open(path, "w"))
             time.sleep(0.22)
         a = info.get("album") or {}
         tracks = listify(a.get("tracks"), "track")
@@ -195,7 +197,9 @@ def artist_tags(rows):
             except Exception as e:
                 print("    ! %s (%s)" % (nm, e), flush=True)
                 info = {}
-            json.dump(info, open(path, "w"))
+            else:
+                # a failed call isn't cached, so it's retried next time
+                json.dump(info, open(path, "w"))
             time.sleep(0.22)
         tags = listify(info.get("toptags"), "tag")
         # only tags a real share of listeners agree on
@@ -225,7 +229,9 @@ def similar_artists(rows):
             except Exception as e:
                 print("    ! %s (%s)" % (nm, e), flush=True)
                 info = {}
-            json.dump(info, open(path, "w"))
+            else:
+                # a failed call isn't cached, so it's retried next time
+                json.dump(info, open(path, "w"))
             time.sleep(0.22)
         sim = listify(info.get("similarartists"), "artist")
         pairs = []
